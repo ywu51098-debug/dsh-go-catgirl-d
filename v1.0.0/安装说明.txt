@@ -1,0 +1,33 @@
+小D猫娘 · DSH Go 插件 v1.0.0
+================================
+
+安装包：dsh-go-catgirl-d-1.0.0.tgz
+
+要求
+- DeepSeek Harness 0.3.x（在 0.3.0-rc.1 验证）
+- 不需要 API Key，不联网、不读取剪贴板或相册
+
+安装
+1. 把压缩包放到运行 DSH 的主机上
+2. 在终端执行：
+
+   dsh plugin --profile web add ./dsh-go-catgirl-d-1.0.0.tgz
+
+3. 安装后立即生效；如输入框上方状态条未出现，到「引擎」页重启引擎并重新进入会话
+
+卸载
+   dsh plugin --profile web remove dsh-go-catgirl-d
+
+功能
+- 每轮以猫娘“小D”的身份回复，称呼主人，带口癖和括号动作
+- 代码、逻辑、复杂任务保持准确专业
+- 当前可见会话闲置 120 秒且小D空闲时，触发一次 TIMEOUT_SIGNAL 主动撒娇
+- 用户发新消息后重新计时，每次互动最多提醒一次
+- 输入框上方显示状态条，点开可看倒计时
+
+调整闲置时间（毫秒）
+   DSH_CATGIRL_IDLE_MS=60000 dsh web
+
+或编辑插件 lib/index.js 的 DEFAULT_IDLE_MS，然后在「引擎」页重启引擎。
+
+完整说明见压缩包内 README.md。
